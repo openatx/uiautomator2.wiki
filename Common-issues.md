@@ -35,3 +35,9 @@ pip install ndg-httpsclient>=0.3.2
 ```
 
 相关issue：https://github.com/openatx/uiautomator2/issues/49
+
+## 模拟器截图黑屏
+原因，minicap不支持模拟器
+
+删除minicap，会自动切换到使用uiautomator中接口截图。
+`adb shell rm /data/local/tmp/minicap` 
