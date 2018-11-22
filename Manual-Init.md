@@ -52,6 +52,7 @@ adb shell chmod 755 /data/local/tmp/atx-agent
 ## 卸载方法
 ```
 adb shell rm /data/local/tmp/minicap
+adb shell rm /data/local/tmp/minicap.so
 adb shell rm /data/local/tmp/minitouch
 adb shell /data/local/tmp/atx-agent server --stop
 adb shell rm /data/local/tmp/atx-agent
