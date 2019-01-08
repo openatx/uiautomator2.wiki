@@ -1,4 +1,4 @@
-[AppetizerIO](https://www.appetizer.io) 提供了对uiautomator2的深度集成，可以图形化管理ATX设备，还有所见即所得的u2/Appium脚本编辑器（类似inspector）
+[AppetizerIO](https://www.appetizer.io) 提供了对uiautomator2的深度集成，可以图形化管理ATX设备，还有所见即所得的u2/Appium脚本编辑器（类似inspector）；AppetizerIO使用中碰到的问题加群 467889502
 
 * **设备管理** 包括检查是否正常init，起停atx-agent，抓取atx-agent.log文件
   * `检查驱动文件` 可以检查设备是否正常 `python -m uiautomator2 init` 或者 [手工init](https://github.com/openatx/uiautomator2/wiki/Manual-Init)
