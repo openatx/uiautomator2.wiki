@@ -1,0 +1,1 @@
+见 https://github.com/openatx/uiautomator2/wiki
