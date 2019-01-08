@@ -1,38 +1,32 @@
-# 常见问题
-[Testerhome讨论帖](https://testerhome.com/topics/12025)
+# 常见问题 [Testerhome讨论帖](https://testerhome.com/topics/12025)
 ## 提示`502`错误
-
-    尝试手机连接PC，然后运行下面的命令
+尝试手机连接PC，然后运行下面的命令
     
-    ```
-    adb shell am instrument -w -r -e debug false -e class com.github.uiautomator.stub.Stub \
-		com.github.uiautomator.test/android.support.test.runner.AndroidJUnitRunner
-    ```
-    如果运行正常，启动测试之前增加一行代码`d.healthcheck()`
+```bash
+adb shell am instrument -w -r -e debug false -e class com.github.uiautomator.stub.Stub \
+  com.github.uiautomator.test/android.support.test.runner.AndroidJUnitRunner
+```
+如果运行正常，启动测试之前增加一行代码`d.healthcheck()`
 
-    如果报错，可能是缺少某个设备组件没有安装，使用下面的命令重新初始化 `python -m uiautomator2 init --reinstall`
+如果报错，可能是缺少某个设备组件没有安装，使用下面的命令重新初始化 `python -m uiautomator2 init --reinstall`
 
 ## 提示Connection Error
 
-    可能是atx-agent没有在运行。
+可能是atx-agent没有在运行，可以通过AppetizerIO设备管理里检查atx-agent运行情况。，也可以通过adb命令行：
 
-    ```bash
-    # 检查是否运行的方法
-    > adb shell
-    $ ps | grep atx # 如果看到atx-agent则表示正在运行
-
-    # 启动atx-agent
-    $ /data/local/tmp/atx-agent -d
-
-    # 停止atx-agent
-    $ /data/local/tmp/atx-agent -stop
-    ```
-
-Other: <https://github.com/openatx/uiautomator2/wiki/Common-issues>
+```bash
+# 检查是否运行的方法
+> adb shell
+$ ps | grep atx # 如果看到atx-agent则表示正在运行
+# 启动atx-agent
+$ /data/local/tmp/atx-agent -d
+# 停止atx-agent
+$ /data/local/tmp/atx-agent -stop
+```
 
 ## 在Android 8以上，黑屏后atxagent连不上
 
-* 例如华为等设备上，测试时建议保持屏幕常量（开发者选项）保证后台的atx-agent不被系统放入深度睡眠，同时建议将atx相关组件在设置->电池中不进行电池优化（防止睡眠）：https://github.com/openatx/uiautomator2/issues/284
+例如华为等设备上，测试时建议保持屏幕常亮（开发者选项）保证后台的atx-agent不被系统放入深度睡眠，同时建议将atx相关组件在设置->电池中不进行电池优化（防止睡眠）[相关issue](https://github.com/openatx/uiautomator2/issues/284)
 
 ## 点击坐标出现偏移
 为了提高uiautomator2再有播放器界面不卡死，代码中将默认3000ms中的waitForIdleTimeout改成了0，不过有可能会造成坐标偏移，虽然概率不大。
