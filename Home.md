@@ -92,6 +92,10 @@ pip install ndg-httpsclient>=0.3.2
 删除minicap，会自动切换到使用uiautomator中接口截图。
 `adb shell rm /data/local/tmp/minicap` 
 
+## 对于长时间scroll，中间uiautomator2会重启
+> 因为是用的http请求的方式跟com.github.uiautomator通信的，python代码里面写的默认是90s超时，超时之后就会认为com.github.uiautomator 故障了，然而scroll.to这个函数，会一直找下去，直到找到元素位置。然后决定重启。
+https://github.com/openatx/uiautomator2/issues/287
+
 # 实验性功能
 - 远程查看： 手机`python -m uiautomator2 init`之后，浏览器输入 <device_ip:7912>，会发现一个远程控制功能，延迟非常低噢。^_^
 - 手机USB连接后，自动调用init命令 [adbkit-init](examples/adbkit-init)
