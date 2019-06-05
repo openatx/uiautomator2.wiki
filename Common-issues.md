@@ -7,7 +7,7 @@ adb shell am instrument -w -r -e debug false -e class com.github.uiautomator.stu
 ```
 如果运行正常，启动测试之前增加一行代码`d.healthcheck()`
 
-如果报错，可能是缺少某个设备组件没有安装，使用下面的命令重新初始化 `python -m uiautomator2 init --reinstall`
+如果报错，可能是缺少某个设备组件没有安装，使用下面的命令重新初始化 `python -m uiautomator2 init`
 
 ## 提示Connection Error
 
