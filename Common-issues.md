@@ -11,8 +11,10 @@ The following command is to run uiautomator manually. You will see details about
 
 ```bash
 $ adb shell am instrument -w -r -e debug false -e class com.github.uiautomator.stub.Stub \
-    com.github.uiautomator.test/android.support.test.runner.AndroidJUnitRunner
+    com.github.uiautomator.test/androidx.test.runner.AndroidJUnitRunner
 ```
+
+~~com.github.uiautomator.test/android.support.test.runner.AndroidJUnitRunner~~
 
 Normal output is
 
@@ -27,17 +29,6 @@ INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS_CODE: 1
 ```
 
-## 提示`502`错误
-尝试手机连接PC，然后运行下面的命令
-    
-```bash
-adb shell am instrument -w -r -e debug false -e class com.github.uiautomator.stub.Stub \
-  com.github.uiautomator.test/android.support.test.runner.AndroidJUnitRunner
-```
-如果运行正常，启动测试之前增加一行代码`d.healthcheck()`
-
-如果报错，可能是缺少某个设备组件没有安装，使用下面的命令重新初始化 `python -m uiautomator2 init`
-
 ## 提示Connection Error
 
 可能是atx-agent没有在运行，可以通过AppetizerIO设备管理里检查atx-agent运行情况。，也可以通过adb命令行：
@@ -47,9 +38,9 @@ adb shell am instrument -w -r -e debug false -e class com.github.uiautomator.stu
 > adb shell
 $ ps | grep atx # 如果看到atx-agent则表示正在运行
 # 启动atx-agent
-$ /data/local/tmp/atx-agent -d
+$ /data/local/tmp/atx-agent server -d
 # 停止atx-agent
-$ /data/local/tmp/atx-agent -stop
+$ /data/local/tmp/atx-agent server --stop
 ```
 
 ## 在Android 8以上，黑屏后atxagent连不上
@@ -71,8 +62,8 @@ $ /data/local/tmp/atx-agent -stop
 方法2:
 
 ```python
-d.service("uiautomator").stop()
-# d.service("uiautomator").start()
+d.uiautomator.stop()
+# d.uiautomator.start()
 ```
 [ATX与Maxim共存AccessibilityService的方法](https://testerhome.com/topics/17179)
 
@@ -110,38 +101,6 @@ $ curl -d '{"jsonrpc":"2.0","method":"deviceInfo","id":1}' 127.0.0.1:9008/jsonrp
 # expect JSON output
 ```
 
-## Plugin
-为了方便uiautomator2跟其他项目集成，所以开发了这套插件机制。参考了一些[过去flask的插件机制](https://www.zoulei.net/2016/09/05/flask_plugin_note/)。
-使用示例
-
-```python
-import uiautomator2 as u2
-
-def image_save(d, fileext='.jpg'):
-    """ save screenshot plugin """
-    def inner(filename):
-        d.screenshot().save(filename+fileext)
-    return inner
-
-u2.plugin_register('png_save', image_save, '.png')
-
-d = u2.connect()
-d.ext_png_save("screen") # screenshot will save screen.png
-```
-
-这里引入了一个函数`plugin_register`
-
-```python
-def plugin_register(name, func_or_class, *args, **kwargs)
-```
-
-name代表插件的名字，`func_or_class`可以是函数，也可以是类，其第一个参数一定是`d`（设备的实例）, `args`和`kwargs`是可选参数
-
-通过`d.ext_`加上注册插件是的名字，如果插件名是`png_save`则通过`d.ext_png_save`调用。
-
-`image_save`这个函数只有在最初调用`d.ext_png_save`的时候会调用，之后都只使用第一次生成的实例。
-
-> PS: 插件的调用没有自动补全，有点不太方便
 
 ## Hooks
 ```python
